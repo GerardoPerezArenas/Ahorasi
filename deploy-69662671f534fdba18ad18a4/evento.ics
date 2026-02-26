@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gerardo y Leire//Invitacion Boda//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:boda-gerardo-leire-2026@invitacion
+DTSTAMP:20240109T080000Z
+DTSTART:20260717T160000Z
+DTEND:20260718T020000Z
+SUMMARY:Boda Gerardo & Leire
+DESCRIPTION:¡Tenemos muchas ganas de celebrar este día con vosotros!\n\n📍 18:00h - Ceremonia: Ayuntamiento de Bilbao\n📍 A cont. - Celebración: Museo Guggenheim Bilbao\n\nDress Code: Ven como quieras, ¡pero con ganas de disfrutar!
+LOCATION:Ayuntamiento de Bilbao, Bilbao, España
+STATUS:CONFIRMED
+SEQUENCE:0
+BEGIN:VALARM
+TRIGGER:-P1D
+DESCRIPTION:Recordatorio Boda Gerardo & Leire
+ACTION:DISPLAY
+END:VALARM
+END:VEVENT
+END:VCALENDAR

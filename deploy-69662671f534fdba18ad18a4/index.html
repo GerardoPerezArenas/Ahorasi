@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Boda de Gerardo y Leire | 17.07.2026</title>
+
+  <!-- WhatsApp / Open Graph Preview -->
+  <meta property="og:title" content="Gerardo & Leire" />
+  <meta property="og:description" content="Nos haría mucha ilusión que nos acompañaseis." />
+  <meta property="og:image" content="/envelope-dark.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://boda-gerardo-leire-2026.netlify.app/" />
+
+  <!-- Full Screen / App Mode -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#000000">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* CRITICAL CSS: Prevent FOUC */
+    /* Solo ocultamos si el body tiene la clase 'loading-state' */
+    body.loading-state main,
+    body.loading-state .fixed.top-6,
+    body.loading-state .modal-overlay {
+      display: none !important;
+    }
+
+    /* El welcome screen siempre visible al principio */
+    #welcome-screen {
+      position: fixed;
+      inset: 0;
+      /* background-color removed for independent fading */
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+  </style>
+  <script type="module" crossorigin src="/assets/index-D2B8zxAz.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Cig_3JeE.css">
+</head>
+
+<body data-lang="es" class="loading-state">
+
+  <div class="bg-luxury">
+    <div class="overlay-dim"></div>
+  </div>
+
+  <!-- Pantalla de Bienvenida -->
+  <div id="welcome-screen" onclick="enterSite()" class="cursor-pointer">
+    <!-- Independent Background Layer for Fading -->
+    <div id="welcome-bg" class="absolute inset-0 bg-[#0b0f14] z-0"></div>
+
+    <div class="welcome-content relative z-10 flex flex-col items-center justify-center h-full w-full p-6">
+      <!-- Personalized Envelope Wrapper -->
+      <div class="envelope-wrapper" id="main-layer">
+
+        <!-- The Envelope Image -->
+        <img src="/envelope-clean.png" alt="Sobre Invitación" class="envelope-img hand-shadow-strong">
+
+        <!-- The Guest Name Overlay -->
+        <div class="envelope-text-overlay">
+          <p id="envelope-guest-name" class="envelope-guest-name">Gerardo <span class="ampersand-style">&</span> Leire
+          </p>
+        </div>
+
+      </div>
+    </div>
+    <!-- Background Overlay for moody effect -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black opacity-90 z-0"></div>
+  </div>
+
+  <!-- Controles Fijos -->
+  <div class="fixed top-6 right-6 z-40 flex flex-col gap-4">
+    <button id="music-btn" onclick="toggleMusic()"
+      class="w-12 h-12 rounded-full border border-yellow-600/30 flex items-center justify-center text-yellow-500 glass-card opacity-0 transition-all duration-1000">
+      <i class="fas fa-music"></i>
+    </button>
+    <button id="lang-btn" onclick="toggleLang()"
+      class="w-12 h-12 rounded-full border border-yellow-600/30 flex items-center justify-center text-yellow-500 glass-card font-bold text-[10px] opacity-0 transition-all duration-1000">
+      <span class="lang-es">EU</span>
+      <span class="lang-eu">ES</span>
+    </button>
+    <button id="theme-btn"
+      onclick="document.body.getAttribute('data-theme') === 'light' ? document.body.removeAttribute('data-theme') : document.body.setAttribute('data-theme', 'light')"
+      class="w-12 h-12 rounded-full border border-yellow-600/30 flex items-center justify-center text-yellow-500 glass-card transition-all duration-1000">
+      <i class="fas fa-palette"></i>
+    </button>
+  </div>
+
+  <!-- Música -->
+  <audio id="bg-music" loop>
+    <source src="/bon-jovi.mp3" type="audio/mpeg">
+  </audio>
+
+  <main id="main-app" class="relative z-10 max-w-md mx-auto min-h-screen px-4 opacity-0">
+
+    <!-- 1. Hero -->
+    <section id="home" class="flex flex-col items-center text-center relative pt-32 pb-8">
+      <div
+        class="reveal active py-16 px-8 w-full glass-card border-y border-yellow-600/20 text-center relative overflow-hidden">
+        <!-- Inner Luxury Border -->
+        <div class="absolute inset-3 border border-yellow-600/20 rounded-xl pointer-events-none"></div>
+
+        <p class="text-yellow-500 tracking-[0.5em] text-[10px] uppercase mb-8 font-bold opacity-80">
+          <span class="lang-es">Reserva la Fecha</span><span class="lang-eu">Gorde Data</span>
+        </p>
+        <h1 class="text-7xl text-gold mb-2 leading-tight shine-effect">Gerardo</h1>
+        <span class="text-4xl text-gold ampersand-style block my-2 shine-effect">&</span>
+        <h1 class="text-7xl text-gold mb-10 leading-tight shine-effect">Leire</h1>
+        <p class="font-serif text-3xl italic text-gray-100 mb-2">
+          <span class="lang-es">17 de Julio, 2026</span>
+          <span class="lang-eu">2026ko Uztailaren 17a</span>
+        </p>
+
+        <!-- Ornamental Divider -->
+        <div class="text-gold opacity-60 my-6 flex justify-center">
+          <svg width="120" height="20" viewBox="0 0 120 20" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M0,10 Q20,10 30,5 Q40,0 60,0 Q80,0 90,5 Q100,10 120,10 M60,0 V5" />
+            <circle cx="60" cy="8" r="1.5" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+
+        <p class="text-[9px] uppercase tracking-[0.4em] text-gray-500">Bilbao</p>
+      </div>
+      <div class="mt-10 mb-8 animate-bounce text-yellow-600/60 z-20 cursor-pointer"
+        onclick="document.getElementById('guests-section').scrollIntoView({behavior: 'smooth'})">
+        <i class="fas fa-chevron-down text-3xl"></i>
+      </div>
+    </section>
+
+    <!-- 2. Countdown -->
+    <section class="py-12 text-center reveal">
+      <h2 class="text-2xl text-yellow-100/70 mb-8 italic text-center text-gold">
+        <span class="lang-es">Faltan...</span><span class="lang-eu">Falta dira...</span>
+      </h2>
+      <div class="grid grid-cols-4 gap-2">
+        <div class="glass-card p-4 bg-black/40 text-center">
+          <span id="days" class="countdown-num">00</span>
+          <p class="text-[8px] uppercase tracking-widest text-gray-400 mt-2">
+            <span class="lang-es">Días</span><span class="lang-eu">Egun</span>
+          </p>
+        </div>
+        <div class="glass-card p-4 bg-black/40 text-center">
+          <span id="hours" class="countdown-num">00</span>
+          <p class="text-[8px] uppercase tracking-widest text-gray-400 mt-2">
+            <span class="lang-es">Hrs</span><span class="lang-eu">Ordu</span>
+          </p>
+        </div>
+        <div class="glass-card p-4 bg-black/40 text-center">
+          <span id="minutes" class="countdown-num">00</span>
+          <p class="text-[8px] uppercase tracking-widest text-gray-400 mt-2">
+            <span class="lang-es">Min</span><span class="lang-eu">Min</span>
+          </p>
+        </div>
+        <div class="glass-card p-4 bg-black/40 text-center">
+          <span id="seconds" class="countdown-num">00</span>
+          <p class="text-[8px] uppercase tracking-widest text-gray-400 mt-2">
+            <span class="lang-es">Seg</span><span class="lang-eu">Seg</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Invitados -->
+    <section id="guests-section" class="py-16 text-center reveal" style="display: none;">
+      <div class="glass-card p-10 text-center">
+        <div class="inline-block rounded-full border-[1px] border-yellow-600/30 p-6 mb-8 bg-black/20"
+          style="color: var(--gold-base);">
+          <span class="text-5xl font-serif">
+            <i class="fas fa-envelope-open-text text-3xl"></i>
+          </span>
+        </div>
+        <h3 class="text-[9px] uppercase tracking-[0.4em] mb-4 font-bold text-yellow-600/80 text-center">
+          <span class="lang-es">Invitados</span><span class="lang-eu">Gonbidatuak</span>
+        </h3>
+        <div class="mb-4">
+          <p id="guest-names-display" class="text-3xl font-serif text-white tracking-wide">Gerardo <span
+              class="ampersand-style">&</span> Leire</p>
+        </div>
+        <div id="ai-welcome-container" class="opacity-0 transition-opacity duration-1000 mt-2">
+          <p id="ai-welcome-text" class="text-sm italic text-gray-400 leading-relaxed font-serif"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Ceremonia -->
+    <section id="ceremony-section" class="py-16 reveal">
+      <div class="glass-card p-10 text-center">
+        <div class="flex justify-center mb-6">
+          <svg class="icon-container overflow-visible" width="100" height="80" viewBox="0 0 120 100">
+            <circle class="union-pulse" cx="60" cy="65" r="10" fill="var(--gold-light)" />
+            <g class="ring-left">
+              <circle class="draw-erase-path" cx="45" cy="65" r="18" fill="none" stroke="currentColor"
+                stroke-width="2.5" />
+            </g>
+            <g class="ring-right">
+              <circle class="draw-erase-path" cx="75" cy="65" r="18" fill="none" stroke="currentColor"
+                stroke-width="2.5" />
+            </g>
+            <g class="hearts-flow">
+              <path class="draw-erase-path" d="M50,35 c-2-3-5-3-5,0 c0,3 5,7 5,7 s5-4 5-7 c0-3-3-3-5,0" fill="none"
+                stroke="currentColor" stroke-width="1.8" />
+              <path class="draw-erase-path" d="M72,30 c-2-3-5-3-5,0 c0,3 5,7 5,7 s5-4 5-7 c0-3-3-3-5,0" fill="none"
+                stroke="currentColor" stroke-width="1.8" />
+            </g>
+          </svg>
+        </div>
+        <h3
+          class="text-3xl font-serif text-yellow-100 mb-8 italic uppercase tracking-widest border-b border-yellow-600/10 pb-4 text-center">
+          <span class="lang-es">Ceremonia</span><span class="lang-eu">Zeremonia</span>
+        </h3>
+        <div class="mb-10 text-center">
+          <h4 class="text-yellow-600 text-[9px] uppercase font-bold tracking-[0.3em] mb-2 text-center">
+            <span class="lang-es">Día</span><span class="lang-eu">Eguna</span>
+          </h4>
+          <p class="text-white text-md font-light mb-4">
+            <span class="lang-es">Viernes 17 de Julio - 18:00h</span>
+            <span class="lang-eu">Uztailak 17, Ostirala - 18:00etan</span>
+          </p>
+          <button onclick="addToCalendar()" class="btn-agendar mx-auto block">
+            <i class="far fa-calendar-alt mr-2"></i>
+            <span class="lang-es">AGENDAR</span><span class="lang-eu">EGUTEGIAN JARRI</span>
+          </button>
+        </div>
+        <div class="mb-10 text-center">
+          <h4 class="text-yellow-600 text-[9px] uppercase font-bold tracking-[0.3em] mb-2 text-center">
+            <span class="lang-es">Lugar</span><span class="lang-eu">Lekua</span>
+          </h4>
+          <p class="text-white text-lg font-semibold mb-6 uppercase">
+            <span class="lang-es">Ayuntamiento de Bilbao</span>
+            <span class="lang-eu">Bilboko Udala</span>
+          </p>
+          <button onclick="viewPlace('ayuntamiento')"
+            class="btn-outline py-3 px-8 rounded-full text-[10px] w-full uppercase mb-4">
+            <i class="fas fa-eye mr-2"></i>
+            <span class="lang-es">UBICACIÓN</span><span class="lang-eu">KOKAPENA</span>
+          </button>
+          <button onclick="toggleModal('rsvp-modal')"
+            class="btn-gold py-5 px-8 rounded-full text-[11px] w-full block uppercase">
+            <i class="fas fa-check-circle mr-2"></i>
+            <span class="lang-es">CONFIRMAR ASISTENCIA</span><span class="lang-eu">ETORRERA BAIEZTATU</span>
+          </button>
+        </div>
+        <div class="text-center">
+          <button onclick="navigatePlace('ayuntamiento')"
+            class="btn-outline py-3 px-10 rounded-full text-[10px] w-full uppercase">
+            <i class="fas fa-route mr-2"></i>
+            <span class="lang-es">CÓMO LLEGAR?</span><span class="lang-eu">NOLA IRITSI?</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Celebración -->
+    <section id="celebration-section" class="py-16 reveal">
+      <div class="glass-card p-10 text-center">
+        <div class="flex justify-center mb-6 text-gold">
+          <svg class="icon-container overflow-visible" width="100" height="100" viewBox="0 0 100 100">
+            <g class="toast-sparkles">
+              <circle cx="50" cy="40" r="2" fill="currentColor" />
+              <path d="M45,35 l2,2 M55,35 l-2,2 M50,30 v3" stroke="currentColor" stroke-width="1.5" />
+            </g>
+            <g class="glass-left">
+              <path class="draw-erase-path" fill="none" stroke="currentColor" stroke-width="2"
+                d="M45,40 L35,40 L38,65 a3,3 0 0 0 3,3 h2 a3,3 0 0 0 3,-3 Z M42,68 V85 M35,85 h14" />
+            </g>
+            <g class="glass-right">
+              <path class="draw-erase-path" fill="none" stroke="currentColor" stroke-width="2"
+                d="M55,40 L65,40 L62,65 a3,3 0 0 1 -3,3 h-2 a3,3 0 0 1 -3,-3 Z M58,68 V85 M51,85 h14" />
+            </g>
+          </svg>
+        </div>
+        <h3
+          class="text-3xl font-serif text-yellow-100 mb-8 italic uppercase tracking-widest border-b border-yellow-600/10 pb-4 text-center">
+          <span class="lang-es">Celebración</span><span class="lang-eu">Ospakizuna</span>
+        </h3>
+
+        <div class="mb-10 space-y-6 text-center">
+          <div class="flex flex-col items-center">
+            <i class="fas fa-cocktail text-gold text-2xl mb-2"></i>
+            <p class="text-white text-lg font-light leading-relaxed">
+              <span class="lang-es">Cóctel y Cena</span><span class="lang-eu">Koktela eta Afaria</span>
+            </p>
+          </div>
+          <div class="flex flex-col items-center">
+            <i class="fas fa-glass-cheers text-gold text-2xl mb-2"></i>
+            <p class="text-white text-lg font-light leading-snug">
+              <span class="lang-es">Barra Libre</span><span class="lang-eu">Barra Librea</span><br>
+              <span class="text-gold text-sm font-semibold italic">
+                <span class="lang-es">(Hasta las 03:00h)</span><span class="lang-eu">(03:00ak
+                  arte)</span>
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div class="mb-6 text-center">
+          <h4 class="text-yellow-600 text-[9px] uppercase font-bold tracking-[0.3em] mb-2 text-center">
+            <span class="lang-es">Lugar</span><span class="lang-eu">Lekua</span>
+          </h4>
+          <p class="text-white text-lg font-semibold mb-6 uppercase text-center">
+            <span class="lang-es">Museo Guggenheim Bilbao</span><span class="lang-eu">Guggenheim Bilbao Museoa</span>
+          </p>
+          <button onclick="viewPlace('guggenheim')"
+            class="btn-outline py-3 px-10 rounded-full text-[10px] w-full uppercase">
+            <i class="fas fa-eye mr-2"></i>
+            <span class="lang-es">VER UBICACIÓN</span><span class="lang-eu">KOKAPENA IKUSI</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Vestimenta -->
+    <section class="py-16 text-center reveal">
+      <div class="glass-card p-10 text-center">
+        <div class="flex justify-center mb-8 text-gold">
+          <svg class="icon-container" width="80" height="50" viewBox="0 0 100 50">
+            <path class="draw-erase-path" fill="none" stroke="currentColor" stroke-width="2.2"
+              d="M50,25 C50,25 32,10 12,10 C12,10 8,25 12,40 C32,40 50,25 50,25 C50,25 70,40 90,40 C90,40 95,25 90,10 C70,10 50,25 50,25 Z" />
+            <rect class="draw-erase-path" x="44" y="19" width="12" height="13" rx="2" fill="none" stroke="currentColor"
+              stroke-width="2.2" />
+          </svg>
+        </div>
+        <h3 class="text-2xl font-serif text-yellow-100 mb-6 italic uppercase tracking-widest text-center">
+          <span class="lang-es">Código de Vestimenta</span><span class="lang-eu">Janzkera Kodea</span>
+        </h3>
+        <p class="text-xl text-white font-medium mb-3 uppercase tracking-widest text-center leading-relaxed">
+          <span class="lang-es">Guapos y elegantes</span>
+          <span class="lang-eu">Eder eta dotore</span><br>
+          <span class="text-gold italic">
+            <span class="lang-es">¡Ven con ganas de disfrutar!</span>
+            <span class="lang-eu">¡Gozatzeko gogoarekin etorri!</span>
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <!-- --- TIPS Y NOTAS --- -->
+    <section id="tips-section" class="py-16 px-6 text-center reveal">
+      <div class="max-w-xs mx-auto glass-card p-10 flex flex-col items-center text-center">
+        <h3 class="text-3xl font-serif text-white mb-10 italic text-center uppercase tracking-widest">
+          <span class="lang-es">Tips y Notas</span><span class="lang-eu">Aholkuak</span>
+        </h3>
+        <div class="mb-10 text-yellow-500 relative flex justify-center">
+          <svg class="icon-container overflow-visible" width="80" height="80" viewBox="0 0 80 100">
+            <!-- Clipboard Outline -->
+            <path d="M25,20 H15 A5,5 0 0 0 10,25 V90 A5,5 0 0 0 15,95 H65 A5,5 0 0 0 70,90 V25 A5,5 0 0 0 65,20 H55"
+              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+
+            <!-- Clip Top -->
+            <path d="M25,20 V15 A5,5 0 0 1 30,10 H50 A5,5 0 0 1 55,15 V20 H25 Z" fill="none" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round" />
+
+            <!-- Animated Checkmark -->
+            <path class="draw-erase-path" d="M25,55 L35,65 L55,45" fill="none" stroke="currentColor" stroke-width="3"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <button onclick="toggleModal('tips-modal')"
+          class="btn-gold px-12 py-4 rounded-full text-[10px] w-full uppercase">+ INFO</button>
+      </div>
+    </section>
+
+    <!-- 7. Música Suggestions -->
+    <section id="music-section" class="py-16 text-center reveal">
+      <div class="glass-card p-10">
+        <div class="flex justify-center mb-8 relative text-gold" style="height:60px">
+          <svg class="icon-container overflow-visible" width="100" height="60" viewBox="0 0 100 60">
+            <path class="music-staff-path" fill="none" stroke="currentColor" stroke-width="0.5"
+              d="M10,40 Q30,20 50,40 T90,40" />
+            <g class="music-note-pro">
+              <path d="M20,35 V25 L28,23 V33" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="17" cy="35" r="3" fill="currentColor" />
+            </g>
+            <g class="music-note-pro note-delay-1">
+              <path d="M45,30 V20 L53,18 V28" fill="none" stroke="currentColor" stroke-width="1.2" />
+              <circle cx="42" cy="30" r="2.5" fill="currentColor" />
+            </g>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-serif text-yellow-100 mb-8 italic uppercase tracking-widest text-center">
+          <span class="lang-es">¿Qué canciones no pueden faltar?</span>
+          <span class="lang-eu">Zein abesti ezin dira falta?</span>
+        </h3>
+        <button onclick="toggleModal('music-modal')"
+          class="btn-gold px-10 py-4 rounded-full text-[10px] w-full uppercase">
+          <span class="lang-es">SUGERIR CANCIÓN</span><span class="lang-eu">ABESTIA PROPOSATU</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 8. Momentos Compartidos -->
+    <section id="photos" class="py-12 text-center reveal">
+      <div class="glass-card p-10">
+        <div class="flex justify-center mb-8 relative text-gold" style="height: 80px;">
+          <svg class="icon-container" width="90" height="90" viewBox="0 0 100 100" style="overflow: visible;">
+            <!-- Top Shutter Button -->
+            <path class="camera-path" d="M72,28 V22 H82 V28" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" />
+            <!-- Viewfinder Bump -->
+            <path class="camera-path" d="M30,28 L36,20 H64 L70,28" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linejoin="round" />
+            <!-- Main Body -->
+            <rect class="camera-path" x="10" y="28" width="80" height="52" rx="10" fill="none" stroke="currentColor"
+              stroke-width="2.2" />
+            <!-- Outer Lens -->
+            <circle class="camera-path" cx="50" cy="54" r="18" fill="none" stroke="currentColor" stroke-width="2.2" />
+            <!-- Inner Lens -->
+            <circle class="camera-path" cx="50" cy="54" r="10" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <!-- Lens Glint -->
+            <path class="camera-path" d="M58,46 A 12,12 0 0 1 60,50" fill="none" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round" />
+            <!-- Flash Bulb (Separate from path to blink) -->
+            <circle class="flash-blink" cx="78" cy="42" r="3" fill="currentColor" opacity="0" />
+          </svg>
+        </div>
+        <h3 class="text-2xl font-serif text-white mb-8 italic uppercase tracking-widest text-center">
+          <span class="lang-es">Fotos del Gran Día</span><span class="lang-eu">Egun Handiko Argazkiak</span>
+        </h3>
+        <div class="flex flex-col gap-4">
+          <button onclick="openAlbum()" class="btn-gold py-4 rounded-full text-[10px] uppercase">
+            <span class="lang-es">Subir fotos</span><span class="lang-eu">Argazkiak igo</span>
+          </button>
+          <button onclick="openAlbum()" class="btn-outline py-4 rounded-full text-[10px] uppercase">
+            <span class="lang-es">Galería</span><span class="lang-eu">Galeria</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-container text-center">
+        <div class="footer-names font-script text-gold">Gerardo <span class="ampersand-style">&</span> Leire</div>
+        <ul class="footer-links">
+          <li class="footer-link"
+            onclick="document.getElementById('tips-section').scrollIntoView({behavior: 'smooth'})">
+            <span class="lang-es">Tips y Notas</span><span class="lang-eu">Aholkuak</span>
+          </li>
+          <li class="footer-link" onclick="toggleModal('rsvp-modal')">
+            <span class="lang-es">Confirmar</span><span class="lang-eu">Baieztatu</span>
+          </li>
+          <li class="footer-link" onclick="toggleModal('music-modal')">
+            <span class="lang-es">Música</span><span class="lang-eu">Musika</span>
+          </li>
+          <li class="footer-link" onclick="addToCalendar()">
+            <span class="lang-es">Agendar</span><span class="lang-eu">Egutegia</span>
+          </li>
+          <li class="footer-link" onclick="openAlbum()">
+            <span class="lang-es">Fotos</span><span class="lang-eu">Argazkiak</span>
+          </li>
+        </ul>
+      </div>
+      <div class="signature-credit">Desarrollado con 🧡 por Gerardo</div>
+    </footer>
+
+  </main>
+
+  <!-- --- MODALES --- -->
+
+  <div id="rsvp-modal" class="modal-overlay fixed inset-0">
+    <div class="app-modal-card">
+      <span onclick="toggleModal('rsvp-modal')" class="close-btn"><i class="fas fa-times"></i></span>
+      <div class="flex justify-center mb-4 text-gold">
+        <svg width="60" height="40" viewBox="0 0 120 80" style="color:var(--gold-base)">
+          <circle cx="45" cy="50" r="18" fill="none" stroke="currentColor" stroke-width="2" />
+          <circle cx="75" cy="50" r="18" fill="none" stroke="currentColor" stroke-width="2" />
+        </svg>
+      </div>
+      <h3 class="text-xl font-serif text-center italic text-gold uppercase tracking-widest">
+        <span class="lang-es">¿ASISTES?</span><span class="lang-eu">ETORRIKO ZARA?</span>
+      </h3>
+      <div class="divider"></div>
+      <button id="ia-rsvp-btn" onclick="generateIAMessage('rsvp')" class="btn-ia-magic">✨
+        <span class="lang-es">Ayúdame a escribir</span><span class="lang-eu">Idazten lagundu</span>
+      </button>
+      <div id="rsvp-form-container">
+        <div class="radio-group"><label class="radio-option"><input type="radio" name="attendanceModal" value="si"
+              checked>
+            <div class="radio-circle"></div> <span class="lang-es">SÍ!</span><span class="lang-eu">BAI!</span>
+          </label><label class="radio-option"><input type="radio" name="attendanceModal" value="no">
+            <div class="radio-circle"></div> <span class="lang-es">NO :(</span><span class="lang-eu">EZ :(</span>
+          </label></div>
+        <input type="text" id="rsvp-name-modal" placeholder="Nombre completo | Izen abizenak">
+        <textarea id="rsvp-note-modal" placeholder="Mensaje para los novios... | Mezua..."></textarea>
+        <!-- Botón independiente, sin formulario -->
+        <button type="button" onclick="handleRSVPModal(event)"
+          class="btn-gold w-full py-5 rounded-2xl text-[11px] uppercase shadow-lg">
+          <span class="lang-es">ENVIAR</span><span class="lang-eu">BIDALI</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="music-modal" class="modal-overlay fixed inset-0">
+    <div class="app-modal-card">
+      <button onclick="toggleModal('music-modal')" class="close-btn"><i class="fas fa-times"></i></button>
+      <h3 class="font-serif text-xl text-gold mb-4 italic text-center uppercase tracking-widest">
+        <span class="lang-es">Sugerir Canción</span><span class="lang-eu">Abestia Proposatu</span>
+      </h3>
+      <div class="divider"></div>
+      <input type="text" id="music-name-input" placeholder="Tu nombre (Opcional)" class="mb-3">
+      <input type="text" id="song-input" placeholder="Canción y artista... | Abestia..." class="mb-4">
+      <button onclick="sendMusicRequest()" class="btn-gold w-full py-5 rounded-2xl text-[11px] uppercase shadow-lg">
+        <span class="lang-es">ENVIAR</span><span class="lang-eu">BIDALI</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="tips-modal" class="modal-overlay fixed inset-0">
+    <div class="app-modal-card">
+      <button onclick="toggleModal('tips-modal')" class="close-btn"><i class="fas fa-times"></i></button>
+      <h3 class="font-serif text-xl text-gold mb-4 italic text-center uppercase tracking-widest">
+        <span class="lang-es">Tips y Notas</span><span class="lang-eu">Aholkuak</span>
+      </h3>
+      <div class="divider"></div>
+
+      <div class="text-left space-y-5 text-sm font-light leading-relaxed opacity-95 text-gray-300">
+
+        <!-- Parking -->
+        <div>
+          <h4 class="text-[#eacc72] font-bold uppercase text-[11px] tracking-widest mb-1">
+            📍 <span class="lang-es">Parking</span><span class="lang-eu">Aparkalekua</span>
+          </h4>
+          <p class="lang-es text-xs">Recomendamos las plazas de Pío Baroja o el Arenal.</p>
+          <p class="lang-eu text-xs">Pío Baroja edo Areatzako aparkalekuak gomendatzen ditugu.</p>
+        </div>
+
+        <!-- Metro -->
+        <div>
+          <h4 class="text-[#eacc72] font-bold uppercase text-[11px] tracking-widest mb-1">
+            🚇 <span class="lang-es">Horario Metro</span><span class="lang-eu">Metro Ordutegia</span>
+          </h4>
+          <p class="lang-es text-xs">¡Buenas noticias! En verano el metro funciona <b>toda la noche</b> los viernes.</p>
+          <p class="lang-eu text-xs">Albiste onak! Udan metroak gau osoan funtzionatzen du ostiraletan.</p>
+        </div>
+
+        <!-- Bus Vitoria -->
+        <div>
+          <h4 class="text-[#eacc72] font-bold uppercase text-[11px] tracking-widest mb-1">
+            🚌 <span class="lang-es">Bus a Vitoria-Gasteiz</span><span class="lang-eu">Gasteizera Autobusa</span>
+          </h4>
+          <p class="lang-es text-xs">Primeras salidas (Sáb): ~06:00h y 07:00h (La Unión).</p>
+          <p class="lang-eu text-xs">Lehen itzulerak (Lar): ~06:00etan eta 07:00etan (La Unión).</p>
+        </div>
+
+        <!-- Cóctel -->
+        <div>
+          <h4 class="text-[#eacc72] font-bold uppercase text-[11px] tracking-widest mb-1">
+            🍸 <span class="lang-es">Cóctel</span><span class="lang-eu">Koktela</span>
+          </h4>
+          <p class="lang-es text-xs">Empezará sobre las 19:30h en la Terraza del Guggenheim.</p>
+          <p class="lang-eu text-xs">19:30ak aldera hasiko da Guggenheimgo Terrazan.</p>
+        </div>
+
+        <!-- Menú -->
+        <div>
+          <h4 class="text-[#eacc72] font-bold uppercase text-[11px] tracking-widest mb-1">
+            🍽️ <span class="lang-es">Menú</span><span class="lang-eu">Menua</span>
+          </h4>
+          <div class="p-4 bg-[rgba(234,204,114,0.15)] border border-[#eacc72] rounded-lg mt-1 flex gap-3 items-start">
+            <span class="text-lg mt-0.5">⚠️</span>
+            <div>
+              <p class="lang-es text-xs text-white leading-relaxed">
+                <span class="font-bold text-[#eacc72]">IMPORTANTE:</span> Opciones para celíacos y alérgicos previo
+                aviso en la confirmación.
+              </p>
+              <p class="lang-eu text-xs text-white leading-relaxed mt-1">
+                <span class="font-bold text-[#eacc72]">GARRANTZITSA:</span> Zeliako eta alergikoentzako aukerak,
+                baieztapenean aurretik abisatuta.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Script Entry Point for Vite -->
+</body>
+
+</html>

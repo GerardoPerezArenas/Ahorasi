@@ -1,0 +1,21 @@
+{
+  "name": "Boda Gerardo & Leire",
+  "short_name": "G&L Boda",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "description": "Invitación de Boda de Gerardo y Leire",
+  "icons": [
+    {
+      "src": "/hand-final-parchment.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/hand-final-parchment.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
